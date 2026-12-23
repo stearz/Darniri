@@ -57,6 +57,17 @@ jobs:
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
         run: ./Scripts/prepare-release-signing.sh
 
+      # Keep this in the workflow so retries can also repair existing release tags.
+      - name: Make the signing keychain searchable by codesign
+        shell: python3 {0}
+        run: |
+          import os, shlex, subprocess
+
+          keychain = os.environ["DARNIRI_SIGNING_KEYCHAIN"]
+          command = ["security", "list-keychains", "-d", "user"]
+          existing = shlex.split(subprocess.check_output(command, text=True))
+          subprocess.run([*command, "-s", keychain, *[p for p in existing if p != keychain]], check=True)
+
       - name: Build and package ARM64 executable and app
         run: ./Scripts/package-release.sh
 
