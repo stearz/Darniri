@@ -228,7 +228,7 @@ To run locally as a standalone SwiftPM executable (without the stable app-bundle
 ./Scripts/run-local.sh
 ```
 
-For development checks and the automated Release Please workflow, see [Releasing](docs/RELEASING.md). New changes accumulate in a release PR; merging that PR publishes the next version and updates Homebrew after successful checks. See [CHANGELOG.md](CHANGELOG.md) for release history.
+For development checks and the automated Release Please workflow, see [Releasing](docs/RELEASING.md). New changes accumulate in a release PR; merging that PR starts publication of the next version. The Homebrew tap periodically picks up completed releases. See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Contributing
 

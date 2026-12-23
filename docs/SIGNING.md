@@ -48,7 +48,7 @@ Export **only the Developer ID Application identity, including its private key**
 
 Use a private secret-entry interface or `gh secret set` with input from a file/stdin. Never paste values into issue bodies, PR descriptions, chat, or documentation. The app-specific password is separate from the P12 password and the Apple Account login password.
 
-The Release workflow imports the identity into a disposable runner Keychain, permits codesign access, validates the expected team, and stores a notarization profile there. The temporary P12 is removed after import; the Keychain is removed after publication even on failure. Existing `RELEASE_TOKEN` and `TAP_GITHUB_TOKEN` remain responsible for release automation and Homebrew publication.
+The Release workflow imports the identity into a disposable runner Keychain, permits codesign access, validates the expected team, and stores a notarization profile there. The temporary P12 is removed after import; the Keychain is removed after publication even on failure. Homebrew sync uses the public release archives and requires no signing credentials.
 
 Checks on PRs explicitly set `DARNIRI_SIGNING_MODE=adhoc` and never access signing secrets. They exercise packaging but do not establish Developer ID validity, notarization success, or privacy-permission retention. `Scripts/test-signing.py` checks signature selection and refusal to fall back using command stubs without accessing Keychain or running the window manager.
 
